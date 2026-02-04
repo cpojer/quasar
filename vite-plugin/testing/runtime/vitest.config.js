@@ -48,6 +48,7 @@ export default defineConfig(() => {
         './testing/runtime/tests/*.test.{js,ts}'
       ],
       setupFiles: [
+        './testing/vitest.setup.js',
         './testing/runtime/vitest.setup.js'
       ]
     }

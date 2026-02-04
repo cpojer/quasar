@@ -212,5 +212,5 @@ export function clone (data) {
 const privateFileRE = /test|private/
 
 export function filterOutPrivateFiles (file) {
-  return privateFileRE.test(file) === false
+  return privateFileRE.test(relativeToRoot(file)) === false
 }
