@@ -1,5 +1,5 @@
 import { config } from '@vue/test-utils'
-import { expect } from 'vitest'
+import { afterEach, expect, vi } from 'vitest'
 
 import { isRef, isReactive } from 'vue'
 
@@ -29,6 +29,10 @@ config.plugins.DOMWrapper.install(wrapper => {
 
 // jsdom not supplying this
 window.scrollTo = () => {}
+
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
 /**
  * Examples:
