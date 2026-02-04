@@ -30,6 +30,39 @@ config.plugins.DOMWrapper.install(wrapper => {
 // jsdom not supplying this
 window.scrollTo = () => {}
 
+const createWebStorage = () => {
+  const storage = new Map()
+
+  return {
+    get length () {
+      return storage.size
+    },
+    clear: () => storage.clear(),
+    getItem: key => (storage.has(String(key)) ? storage.get(String(key)) : null),
+    key: index => Array.from(storage.keys())[ index ] ?? null,
+    removeItem: key => {
+      storage.delete(String(key))
+    },
+    setItem: (key, value) => {
+      storage.set(String(key), String(value))
+    }
+  }
+}
+
+const ensureWebStorage = (type) => {
+  const currentStorage = window[ type ]
+
+  if (!currentStorage || typeof currentStorage.getItem !== 'function') {
+    Object.defineProperty(window, type, {
+      value: createWebStorage(),
+      configurable: true
+    })
+  }
+}
+
+ensureWebStorage('localStorage')
+ensureWebStorage('sessionStorage')
+
 /**
  * Examples:
  *   expect(variable).$any([ 'x', 'y', 1, /z/, ... ])
